@@ -28,6 +28,7 @@
     body {
       font-family: 'Rajdhani', sans-serif;
       background-color: var(--blue-deep);
+      /* Cinematic Background PNG/Image */
       background-image: 
         linear-gradient(to bottom, rgba(2, 11, 24, 0.8), rgba(2, 11, 24, 0.95)),
         url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?q=80&w=2069&auto=format&fit=crop'); 
@@ -84,7 +85,9 @@
       background: rgba(230, 0, 0, 0.15); border: 1px solid var(--brand-red);
       color: var(--brand-red); padding: 5px 20px; border-radius: 50px;
       font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;
+      animation: pulse 2s infinite;
     }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(230,0,0,0.4); } 70% { box-shadow: 0 0 0 10px rgba(230,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(230,0,0,0); } }
 
     .hero-title {
       font-family: 'Exo 2', sans-serif; font-size: clamp(2.5rem, 8vw, 5.5rem);
@@ -101,24 +104,35 @@
     }
     .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(230, 0, 0, 0.4); }
 
-    /* ── CONTENT SECTIONS ── */
+    /* ── WHAT IS SECTION ── */
+    .full-banner {
+      width: 100%; padding: 60px 0; background: rgba(0,0,0,0.3);
+      display: flex; justify-content: center; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .full-banner img { max-width: 300px; filter: drop-shadow(0 0 30px rgba(0, 102, 255, 0.4)); }
+
+    /* ── SECTION CONTENT ── */
     .section-inner { max-width: 1100px; margin: 0 auto; padding: 100px 24px; }
     .section-label { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
-    .section-label .bar { width: 50px; height: 4px; background: var(--brand-red); }
+    .section-label .bar { width: 50px; height: 4px; background: var(--brand-red); border-radius: 2px; }
     .section-label span { text-transform: uppercase; letter-spacing: 5px; color: var(--brand-blue); font-weight: 700; }
 
     .features-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;
     }
     .feature-card {
-      background: rgba(10, 42, 74, 0.4); border: 1px solid rgba(255,255,255,0.1);
-      padding: 40px 30px; border-radius: 20px; transition: 0.3s;
+      background: rgba(10, 42, 74, 0.4); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1); padding: 40px 30px; border-radius: 20px;
+      transition: 0.3s; position: relative; overflow: hidden;
     }
-    .feature-card:hover { border-color: var(--brand-blue); transform: translateY(-10px); }
+    .feature-card:hover { border-color: var(--brand-blue); transform: translateY(-10px); background: rgba(10, 42, 74, 0.6); }
     .feature-card i { font-size: 2.5rem; margin-bottom: 20px; color: var(--brand-blue); }
+    .feature-card h4 { font-size: 1.5rem; margin-bottom: 15px; font-family: 'Exo 2'; }
+    .feature-card p { color: var(--text-muted); line-height: 1.6; }
 
     /* ── DOWNLOAD ── */
-    #download { text-align: center; }
+    #download { text-align: center; background: radial-gradient(circle at center, rgba(0, 102, 255, 0.1), transparent); }
     .download-card {
       background: rgba(2, 11, 24, 0.7); border: 1px solid var(--brand-blue);
       display: inline-block; padding: 50px; border-radius: 30px; max-width: 500px;
@@ -127,32 +141,19 @@
     .btn-tg {
       display: inline-flex; align-items: center; gap: 10px; margin-top: 25px;
       padding: 12px 25px; background: #0088cc; color: #fff; text-decoration: none;
-      border-radius: 10px; font-weight: 600;
+      border-radius: 10px; font-weight: 600; transition: 0.3s;
     }
+    .btn-tg:hover { background: #00aaff; transform: scale(1.05); }
 
-    /* ── FOOTER & RUN BY ── */
     footer {
-      padding: 80px 20px 40px; text-align: center; background: rgba(1, 6, 13, 0.95);
+      padding: 60px 20px; text-align: center; background: rgba(1, 6, 13, 0.9);
       border-top: 1px solid rgba(255,255,255,0.05);
     }
-    .footer-logo img { height: 60px; margin-bottom: 20px; }
-    
-    /* NEW: Mr Rocky Kumar Styling */
-    .run-by {
-      margin-top: 20px;
-      font-size: 1.1rem;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      font-family: 'Exo 2', sans-serif;
-    }
-    .run-by span {
-      color: var(--brand-red);
-      font-weight: 800;
-      text-transform: uppercase;
-      text-shadow: 0 0 10px rgba(230, 0, 0, 0.3);
-    }
-
-    .copyright { font-size: 0.85rem; color: #444; margin-top: 30px; }
+    .footer-logo img { height: 50px; margin-bottom: 20px; }
+    .footer-links { margin-bottom: 20px; }
+    .footer-links a { color: var(--text-muted); margin: 0 15px; text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--brand-blue); }
+    .copyright { font-size: 0.8rem; color: #444; margin-top: 20px; }
 
   </style>
 </head>
@@ -160,17 +161,17 @@
 
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-<!-- Sidebar -->
+<!-- Sidebar Navigation -->
 <div class="sidebar" id="sidebar">
   <a href="#home"><i class="fas fa-house"></i> Home</a>
   <a href="#about"><i class="fas fa-info-circle"></i> About RTV+</a>
   <a href="#features"><i class="fas fa-bolt"></i> Features</a>
   <a href="#download"><i class="fas fa-download"></i> Download</a>
   <hr style="opacity: 0.1; margin: 10px 0;">
-  <a href="https://t.me/rtvOfficially"><i class="fab fa-telegram"></i> Telegram</a>
+  <a href="https://t.me/rtvOfficially"><i class="fab fa-telegram"></i> Telegram Channel</a>
 </div>
 
-<!-- Navbar -->
+<!-- Navigation Bar -->
 <nav>
   <div class="nav-logo">
     <img src="logo.png" alt="RTV+ Logo" />
@@ -183,42 +184,69 @@
 
 <!-- Hero Section -->
 <section id="home">
-  <div class="hero-badge">Official Streaming App</div>
+  <div class="hero-badge">Next-Gen Entertainment</div>
   <h1 class="hero-title">
-    Watch <span>Everything</span><br/>in One Place
+    Watch <span>Everything</span><br/>in One App
   </h1>
-  <p class="hero-sub">Movies, Web Series, and Live Sports in Full HD.</p>
+  <p class="hero-sub">
+    The ultimate destination for Movies, Web Series, and Live Sports. 
+    Stream your favorite content in 4K UHD and Full HD quality with zero buffering.
+  </p>
   <div class="hero-cta">
-    <a href="#download" class="btn-primary">Download APK</a>
+    <a href="#download" class="btn-primary"><i class="fas fa-download"></i> Get Started Now</a>
   </div>
 </section>
 
-<!-- Features -->
+<!-- Brand Banner Section -->
+<div class="full-banner">
+  <img src="logo.png" alt="RTV+ Banner" />
+</div>
+
+<!-- About Section -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label"><div class="bar"></div><span>About RTV+</span></div>
+    <div style="font-size: 1.2rem; line-height: 1.8; color: var(--text-muted);">
+      <p>RTV+ is a cutting-edge streaming platform designed for movie lovers and sports enthusiasts. We bridge the gap between expensive subscriptions and high-quality entertainment. With our optimized servers, you get a premium experience without the premium price tag.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
 <section id="features">
   <div class="section-inner">
-    <div class="section-label"><div class="bar"></div><span>Features</span></div>
+    <div class="section-label"><div class="bar"></div><span>App Features</span></div>
     <div class="features-grid">
       <div class="feature-card">
         <i class="fas fa-tv"></i>
-        <h4>UHD Quality</h4>
-        <p>Premium streaming quality for all content.</p>
+        <h4>4K UHD Streaming</h4>
+        <p>Crystal clear visual quality that adapts to your internet speed for the best viewing experience.</p>
       </div>
       <div class="feature-card">
         <i class="fas fa-trophy"></i>
-        <h4>Live Sports</h4>
-        <p>Cricket and Football live on your phone.</p>
+        <h4>Live Sports Hub</h4>
+        <p>Watch Cricket, Football, and global sporting events live with multiple server options.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-cloud-arrow-down"></i>
+        <h4>Fast Downloads</h4>
+        <p>Save your favorite web series and movies offline and watch them anytime, even without internet.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Download -->
+<!-- Download Section -->
 <section id="download">
   <div class="section-inner">
     <div class="download-card">
-      <h2>Get RTV+ Today</h2>
-      <p>Android Version 1.0.0</p>
-      <a href="#" class="btn-primary" style="margin-top: 20px; width: 100%;">Download Now</a>
+      <h2 style="font-size: 2rem; margin-bottom: 10px;">Download RTV+ APK</h2>
+      <p style="color: var(--text-muted); margin-bottom: 25px;">Latest Version 1.0.0 | Size: 18MB | Android 5.0+</p>
+      <a href="#" class="btn-primary" style="width: 100%;">Download Now</a>
+      <br>
+      <a href="https://t.me/rtvOfficially" class="btn-tg">
+        <i class="fab fa-telegram-plane"></i> Join Telegram for Updates
+      </a>
     </div>
   </div>
 </section>
@@ -228,22 +256,35 @@
   <div class="footer-logo">
     <img src="logo.png" alt="RTV+ Logo" />
   </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">DMCA</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <p style="color: var(--text-muted);">The world's most powerful streaming hub.</p>
   
-  <!-- Mr Rocky Kumar Section -->
-  <div class="run-by">
-    Run by <span>Mr Rocky Kumar</span>
-  </div>
+  <!-- Added Text -->
+  <p style="color: var(--text-muted); margin-top: 15px; font-weight: 600; letter-spacing: 1px;">
+    Run By <span style="color: var(--brand-red);">Mr Rocky Kumar</span>
+  </p>
 
-  <div class="copyright">
-    © 2024 RTV+ Official. All rights reserved.
-  </div>
+  <div class="copyright">© 2024 RTV+ Media Group. All rights reserved.</div>
 </footer>
 
 <script>
   function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('overlay').classList.toggle('show');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
   }
+
+  // Smooth closing of sidebar when a link is clicked
+  document.querySelectorAll('.sidebar a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggleSidebar();
+    });
+  });
 </script>
 
 </body>
