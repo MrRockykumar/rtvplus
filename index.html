@@ -155,6 +155,26 @@
     .footer-links a:hover { color: var(--brand-blue); }
     .copyright { font-size: 0.8rem; color: #444; margin-top: 20px; }
 
+    /* ── ANIMATED TEXT STYLES ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animated-run-by {
+      color: var(--text-muted);
+      margin-top: 20px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      font-size: 1.1rem;
+      animation: fadeInUp 1.5s ease-out forwards;
+    }
+    .animated-run-by span {
+      color: var(--brand-red);
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(230, 0, 0, 0.4);
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -263,10 +283,8 @@
   </div>
   <p style="color: var(--text-muted);">The world's most powerful streaming hub.</p>
   
-  <!-- Added Text -->
-  <p style="color: var(--text-muted); margin-top: 15px; font-weight: 600; letter-spacing: 1px;">
-    Run By <span style="color: var(--brand-red);">Mr Rocky Kumar</span>
-  </p>
+  <!-- ANIMATED RUN BY TEXT -->
+  <p class="animated-run-by">Run By <span>Mr Rocky Kumar</span></p>
 
   <div class="copyright">© 2024 RTV+ Media Group. All rights reserved.</div>
 </footer>
